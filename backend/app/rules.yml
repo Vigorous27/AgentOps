@@ -1,0 +1,10 @@
+rules:
+  - id: broad-handler
+    languages: [python]
+    severity: WARNING
+    message: Catch specific exceptions instead of Exception.
+    pattern: |
+      try:
+        ...
+      except Exception:
+        ...

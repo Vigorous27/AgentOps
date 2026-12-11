@@ -1,6 +1,8 @@
-import pytest, httpx
+import httpx
+import pytest
 from fastapi import HTTPException
-from app.github import pull, patch
+
+from app.github import patch, pull
 
 url = "https://github.com/sample/project/pull/2"
 

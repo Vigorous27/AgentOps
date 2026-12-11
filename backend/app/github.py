@@ -1,4 +1,9 @@
-import os, re, json, httpx, time
+import json
+import os
+import re
+import time
+
+import httpx
 from fastapi import HTTPException
 
 URL = r"https://github\.com/([A-Za-z0-9-]{1,39}/[A-Za-z0-9_-][A-Za-z0-9_.-]{0,99})/pull/([1-9]\d{0,8})/?"

@@ -1,16 +1,17 @@
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+
 from sqlalchemy import (
+    JSON,
     Column,
+    DateTime,
+    ForeignKey,
     Integer,
     String,
-    JSON,
-    ForeignKey,
-    DateTime,
     UniqueConstraint,
     create_engine,
 )
-from sqlalchemy.orm import declarative_base, Session, relationship
+from sqlalchemy.orm import Session, declarative_base, relationship
 
 Base = declarative_base()
 engine = create_engine(
@@ -19,7 +20,7 @@ engine = create_engine(
 
 
 def now():
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def stamp():

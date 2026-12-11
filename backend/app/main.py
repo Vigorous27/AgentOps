@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException
-from .db import engine
 from sqlalchemy import text
+
+from .db import engine
 
 app = FastAPI(title="AgentOps")
 
