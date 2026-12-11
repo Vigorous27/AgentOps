@@ -16,7 +16,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from .analysis import redact
-from .db import Evaluation, Event, Review, User, engine, session
+from .db import Evaluation, Event, Finding, Review, User, engine, session
 from .evaluation import evaluate, prompts
 from .service import Submission, run, samples, serialize
 
@@ -153,6 +153,23 @@ def demo(response: Response, s=Depends(session)):
     u = User(name="demo." + secrets.token_hex(16))
     s.add(u)
     s.flush()
+    # Bound cleanup work per visit. Never sweep registered accounts.
+    expired = [
+        uid
+        for (uid,) in s.query(User.id)
+        .filter(User.password.is_(None), User.expires <= time.time())
+        .limit(5)
+    ]
+    if expired:
+        reviews = s.query(Review.id).filter(Review.owner.in_(expired))
+        for model in (Finding, Event):
+            s.query(model).filter(model.review.in_(reviews)).delete(
+                synchronize_session=False
+            )
+        s.query(Review).filter(Review.owner.in_(expired)).delete(
+            synchronize_session=False
+        )
+        s.query(User).filter(User.id.in_(expired)).delete(synchronize_session=False)
     for name in list(samples)[:3]:
         run(s, u, Submission(fixture=name))
     return issue(s, u, response)
@@ -192,6 +209,7 @@ def me(u=Depends(current)):
 @api.post("/logout")
 def logout(response: Response, u=Depends(current), s=Depends(session)):
     u.token = None
+    u.expires = 0
     s.commit()
     response.delete_cookie("session")
     return {"ok": True}

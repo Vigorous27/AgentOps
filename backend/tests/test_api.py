@@ -119,6 +119,21 @@ def test_security_account(monkeypatch):
     assert c.get("me").status_code == 401
 
 
+def test_demo_retention():
+    c = client()
+    assert c.post("auth/demo").is_success
+    token = main.digest(c.cookies.get("session"))
+    with Session(engine) as s:
+        u = s.query(User).filter_by(token=token).one()
+        uid = u.id
+        assert s.query(main.Review).filter_by(owner=uid).count() == 3
+    assert c.post("logout").is_success
+    assert c.post("auth/demo").is_success
+    with Session(engine) as s:
+        assert not s.query(main.Review).filter_by(owner=uid).count()
+        assert s.get(User, uid) is None
+
+
 def test_busy():
     c = client()
     c.post("auth/demo")
