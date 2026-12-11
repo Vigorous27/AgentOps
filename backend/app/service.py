@@ -47,7 +47,7 @@ def run(s, user, body):
         files, info = github.pull(body.url)
         name = info["slug"] + " #" + info["number"]
         info["notes"].append(
-            "Only added Python lines reviewed. Static tools see joined additions and may miss context."
+            "Only added Python lines reviewed. Static tools see isolated fragments and may miss context."
         )
         repo = s.query(Repo).filter_by(slug=info["slug"]).first() or Repo(
             slug=info["slug"]

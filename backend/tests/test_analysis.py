@@ -25,3 +25,18 @@ def test_timeout(monkeypatch):
     monkeypatch.setattr(subprocess, "run", fail)
     notes = []
     assert static(files, "Bandit", notes) == [] and notes
+
+
+def test_disjoint_lines_are_separate(monkeypatch):
+    from pathlib import Path
+
+    def inspect_files(args, **kwargs):
+        sources = sorted(
+            p.read_text(encoding="utf8") for p in Path(kwargs["cwd"]).glob("*.py")
+        )
+        assert sources == ["a", "b\nc"]
+        kwargs["stdout"].write(b'{"results":[]}')
+        return subprocess.CompletedProcess(args, 0)
+
+    monkeypatch.setattr(subprocess, "run", inspect_files)
+    assert static({"sample.py": {1: "a", 7: "b", 8: "c"}}, "Bandit", []) == []

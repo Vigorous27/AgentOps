@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from itertools import groupby
 from pathlib import Path
 from textwrap import dedent
 from typing import Literal
@@ -198,10 +199,22 @@ def static(files, tool, notes):
     sem = tool == "Semgrep"
     with tempfile.TemporaryDirectory() as tmp:
         paths = {}
-        for i, (file, rows) in enumerate(files.items()):
-            name = f"sample{i}.py"
-            paths[name] = (file, list(rows))
-            Path(tmp, name).write_text("\n".join(rows.values()), encoding="utf8")
+        for file, rows in files.items():
+            # A gap means the original source contained lines we have not seen.
+            for _, group in groupby(
+                enumerate(rows), key=lambda pair: pair[1] - pair[0]
+            ):
+                if len(paths) >= 100:
+                    notes.append(
+                        tool + " skipped because the diff has over 100 fragments"
+                    )
+                    return []
+                lines = [line for _, line in group]
+                name = f"sample{len(paths)}.py"
+                paths[name] = (file, lines)
+                Path(tmp, name).write_text(
+                    dedent("\n".join(rows[line] for line in lines)), encoding="utf8"
+                )
         env = {
             k: os.environ[k]
             for k in ("SYSTEMROOT", "WINDIR", "PATH")
@@ -251,6 +264,8 @@ def static(files, tool, notes):
                     raise ValueError
                 stream.seek(0)
                 result = json.loads(stream.read(8000000))
+            if len(result["results"]) > 100:
+                notes.append(tool + " limited to 100 matches")
             if result.get("errors"):
                 notes.append(tool + " reported incomplete analysis")
             for x in result["results"][:100]:
