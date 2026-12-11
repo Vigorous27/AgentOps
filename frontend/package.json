@@ -8,5 +8,14 @@
     "test": "vitest run --coverage",
     "lint": "eslint src && prettier --check src",
     "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.7",
+    "lucide-react": "^1.90.0",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.3"
   }
 }
