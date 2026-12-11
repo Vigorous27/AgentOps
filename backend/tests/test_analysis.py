@@ -2,7 +2,12 @@ import subprocess
 
 from app.analysis import aggregate, builtin, static
 
-files = {"main.py": {1: "password = 'synthetic'", 2: "eval(value)"}}
+files = {
+    "main.py": {
+        1: "password = 'synthetic'",  # pragma: allowlist secret
+        2: "eval(value)",
+    }
+}
 
 
 def test_bandit():

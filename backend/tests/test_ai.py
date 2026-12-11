@@ -4,7 +4,9 @@ import pytest
 from app.ai import Compatible, Mock, review
 from app.evaluation import evaluate, ratio
 
-files = {"test.py": {2: "eval(x)", 3: "password = 'synthetic'"}}
+files = {
+    "test.py": {2: "eval(x)", 3: "password = 'synthetic'"}  # pragma: allowlist secret
+}
 
 
 @pytest.mark.parametrize(

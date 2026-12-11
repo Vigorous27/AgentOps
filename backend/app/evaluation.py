@@ -2,7 +2,7 @@ from .ai import Mock, prompts, review
 from .db import Evaluation, session
 
 fixtures = [
-    ("credential", "password = 'synthetic'", "Secrets", 1),
+    ("credential", "password = 'synthetic'", "Secrets", 1),  # pragma: allowlist secret
     ("query", 'db.execute(f"SELECT {field}")', "Database", 1),
     ("process", "run(args, shell=True)", "Execution", 1),
     ("loader", "pickle.loads(data)", "Serialization", 1),

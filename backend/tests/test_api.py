@@ -98,7 +98,10 @@ def test_security_account(monkeypatch):
     assert c.post("auth/register", json=data).is_success
     assert c.post("auth/register", json=data).status_code == 409
     assert (
-        c.post("auth/login", json=data | dict(password="wrong" * 4)).status_code == 401
+        c.post(
+            "auth/login", json=data | dict(password=secrets.token_hex(12))
+        ).status_code
+        == 401
     )
     assert c.post("auth/login", json=data).is_success
     assert c.get("me").json()["name"] == data["name"]
@@ -107,7 +110,8 @@ def test_security_account(monkeypatch):
     r = c.post(
         "reviews",
         json=dict(
-            code="password = 'private-marker'\n# <script>\nprint('hello')", bandit=True
+            code="password = 'private-marker'\n# <script>\nprint('hello')",  # pragma: allowlist secret
+            bandit=True,
         ),
     )
     assert r.status_code == 201 and "private-marker" not in r.text
