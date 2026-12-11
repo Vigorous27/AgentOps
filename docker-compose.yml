@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: agentops
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate a random hex password in .env}
+    volumes:
+      - reviews:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "agentops"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+  backend:
+    build: backend
+    mem_limit: 512m
+    pids_limit: 96
+    environment:
+      DATABASE_URL: postgresql+psycopg://agentops:${POSTGRES_PASSWORD}@db/agentops
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:18727}
+      DEMO_ONLY: ${DEMO_ONLY:-1}
+      HTTPS_ONLY: ${HTTPS_ONLY:-0}
+      MAX_FILES: ${MAX_FILES:-30}
+      MAX_BYTES: ${MAX_BYTES:-48000}
+      MAX_LINES: ${MAX_LINES:-1200}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD","python","-c","import http.client as h; c=h.HTTPConnection('localhost',8000); c.request('GET','/ready'); exit(c.getresponse().status!=200)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  frontend:
+    build: frontend
+    ports:
+      - "127.0.0.1:18727:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1:8080/ready"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+volumes:
+  reviews:
