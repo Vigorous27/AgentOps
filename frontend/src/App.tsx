@@ -65,7 +65,7 @@ function Landing({ config }: { config: Config }) {
       <header>
         <Brand />
         <div className="row">
-          <a href="https://github.com/Vigorous27">GitHub profile ↗</a>
+          <a href="https://github.com/Vigorous27">@Vigorous27 ↗</a>
           {!config.demoOnly && (
             <button onClick={() => set("login")}>Sign in</button>
           )}
@@ -74,15 +74,16 @@ function Landing({ config }: { config: Config }) {
       <main>
         <section className="hero">
           <div>
-            <small>PYTHON · CODE REVIEW</small>
+            <small>COMPUTING SCIENCE · UNIVERSITY OF ALBERTA</small>
             <h1>
-              Review code.
+              Python review
               <br />
-              <em>Decide what ships.</em>
+              <em>with evidence</em>
             </h1>
             <p>
-              Trace potential risks to the changed line. Compare static checks
-              with AI feedback and keep every decision in human hands.
+              AgentOps maps checks to changed lines in a pull request. Inspect
+              the evidence, compare overlapping reports and record why you
+              accepted or dismissed a finding.
             </p>
             {auth ? (
               <form
@@ -139,27 +140,38 @@ function Landing({ config }: { config: Config }) {
           <article className="preview">
             <header>
               <span className="row">
-                <GitPullRequest /> checkout_api.py
+                <GitPullRequest /> study_room_booking.py
               </span>
-              <small>EXAMPLE</small>
+              <small>CAMPUS EXAMPLE</small>
             </header>
             <pre>
-              <b>01</b> def checkout():{"\n"}
+              <b>01</b> capacity = 6{"\n"}
               <mark>
-                <b>02</b> + limit = int(input())
+                <b>02</b> + seats = int(input())
               </mark>
               {"\n"}
-              <b>03</b> return process(limit)
+              <b>03</b> if seats &lt;= capacity:{"\n"}
+              <b>04</b>
+              {"     "}reserve(seats)
             </pre>
             <section>
               <small className="Medium">● MEDIUM &nbsp; / &nbsp; C09</small>
               <h3>Unchecked integer conversion</h3>
-              <p>Handle conversion errors and enforce bounds.</p>
+              <p>
+                Try −1. It converts to an integer and passes the upper bound.
+                The rule flags conversion. The reviewer still has to check the
+                lower bound.
+              </p>
               <span className="tag">Rules</span>{" "}
               <span className="tag">Mock</span>
             </section>
           </article>
         </section>
+        <div className="byline">
+          Portfolio project by{" "}
+          <a href="https://github.com/Vigorous27">@Vigorous27</a> · Computing
+          Science (Honours)
+        </div>
         <section className="steps">
           {[GitPullRequest, ScanLine, UserCheck].map((Icon, i) => (
             <div key={i}>

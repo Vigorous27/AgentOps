@@ -152,8 +152,15 @@ export function Results({ rows }: { rows: Review[] }) {
     [selected, pick] = useState<number>();
   const path = "reviews/" + id;
   const change = useMutation({
-    mutationFn: ({ fid, status }: { fid: number; status: string }) =>
-      api<Review>(path + "/findings/" + fid, "PATCH", { status }),
+    mutationFn: ({
+      fid,
+      status,
+      note,
+    }: {
+      fid: number;
+      status: string;
+      note: string;
+    }) => api<Review>(path + "/findings/" + fid, "PATCH", { status, note }),
     onSuccess: (updated) =>
       client.setQueryData<Review[]>(["reviews"], (old) =>
         old?.map((x) => (x.id === updated.id ? updated : x)),
@@ -260,9 +267,12 @@ export function Results({ rows }: { rows: Review[] }) {
         </article>
         {active && (
           <Evidence
+            key={active.id}
             finding={active}
             busy={change.isPending}
-            decide={(status) => change.mutate({ fid: active.id, status })}
+            decide={(status, note) =>
+              change.mutate({ fid: active.id, status, note })
+            }
           />
         )}
       </div>
@@ -276,8 +286,9 @@ function Evidence({
 }: {
   finding: Finding;
   busy: boolean;
-  decide: (s: string) => void;
+  decide: (s: string, note: string) => void;
 }) {
+  const [note, write] = useState(f.note || "");
   return (
     <article>
       <header>
@@ -299,7 +310,29 @@ function Evidence({
       <p>{f.impact}</p>
       <h3>Remediation</h3>
       <p>{f.remediation}</p>
+      <label>
+        Reviewer's note
+        <textarea
+          maxLength={400}
+          rows={2}
+          placeholder="What did you check? Avoid sensitive details."
+          value={note}
+          onChange={(e) => write(e.target.value)}
+        />
+      </label>
+      <p>
+        {note === (f.note || "")
+          ? note
+            ? "Saved with this decision"
+            : "Notes save with your decision."
+          : "Unsaved note"}
+      </p>
       <div className="row">
+        {note !== (f.note || "") && (
+          <button disabled={busy} onClick={() => decide(f.status, note)}>
+            Save note
+          </button>
+        )}
         {["Approve", "Reject", "Dismiss", "Reset"].map((label, i) => {
           const status = ["Approved", "Rejected", "Dismissed", "Pending"][i];
           return (
@@ -307,7 +340,7 @@ function Evidence({
               className={i === 0 ? "primary" : ""}
               key={label}
               disabled={busy || f.status === status}
-              onClick={() => decide(status)}
+              onClick={() => decide(status, note)}
             >
               {label}
             </button>

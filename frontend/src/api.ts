@@ -12,6 +12,7 @@ export type Finding = {
   file: string;
   line: number;
   status: string;
+  note?: string;
   evidence: string;
   description: string;
   impact: string;

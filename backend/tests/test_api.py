@@ -29,6 +29,7 @@ def test_demo_workflow():
     assert c.get("reviews").status_code == 401
     assert c.post("auth/demo").json()["demo"]
     assert len(c.get("reviews").json()) == 3
+    assert c.get("reviews").json()[0]["created"].endswith(("Z", "+00:00"))
     assert c.get("evaluation").json()["v2"]["tp"] == 3
     r = c.post("reviews", json={"fixture": "Checkout API"}).json()
     path = f"reviews/{r['id']}"
@@ -36,10 +37,11 @@ def test_demo_workflow():
         assert (
             c.patch(
                 path + "/findings/" + str(r["findings"][0]["id"]),
-                json=dict(status=status),
+                json=dict(status=status, note="Check both bounds"),
             ).json()["findings"][0]["status"]
             == status
         )
+    assert c.get(path).json()["findings"][0]["note"] == "Check both bounds"
     assert c.get(path).json()["id"] == r["id"]
     assert c.delete(path).is_success and c.get(path).status_code == 404
     assert c.post("logout").is_success and c.get("me").status_code == 401

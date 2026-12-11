@@ -1,4 +1,14 @@
 @import "tailwindcss";
+.byline {
+  color: #a2afc0;
+  font:
+    13px/1.7 Consolas,
+    monospace;
+}
+.landing .byline a {
+  color: #60e4c2;
+  display: inline;
+}
 :root {
   color-scheme: dark;
   --mint: #60e4c2;

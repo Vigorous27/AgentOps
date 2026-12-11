@@ -1,5 +1,6 @@
 import os
 import time
+from datetime import timezone
 from typing import Literal
 
 from fastapi import HTTPException
@@ -12,7 +13,7 @@ from .db import Event, Finding, Repo, Review, now
 samples = {
     "Checkout API": "password = 'sample-only'\nlimit = int(input())\nDEBUG = True\ntry:\n    process(limit)\nexcept Exception:\n    pass",
     "Report worker": "import hashlib\ndigest = hashlib.md5(data)\nlimit = int(input())",
-    "Profile service": "DEBUG = True\nname = 'demo'",
+    "Study room booking": "capacity = 6\nseats = int(input())\nif seats <= capacity:\n    reserve(seats)",
     "Clean module": "def total(values):\n    return sum(values)",
 }
 
@@ -29,6 +30,7 @@ class Submission(BaseModel):
 
 
 def run(s, user, body):
+    started = now()
     start = time.perf_counter()
     demo = user.password is None
     if demo and (
@@ -87,6 +89,7 @@ def run(s, user, body):
         name=name,
         repo=repo.id if repo else None,
         info=info,
+        created=started,
         completed=now(),
         findings=[Finding(fingerprint=k, data=v) for k, v in rows[:150]],
         events=[Event(actor=user.id, action="created")],
@@ -100,7 +103,9 @@ def serialize(r):
     return dict(
         id=r.id,
         name=r.name,
-        created=r.created,
+        created=r.created
+        if r.created.tzinfo
+        else r.created.replace(tzinfo=timezone.utc),
         info=r.info,
         status="Needs review"
         if any(f.status == "Pending" for f in r.findings)

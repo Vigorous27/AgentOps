@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
+from .analysis import redact
 from .db import Evaluation, Event, Review, User, engine, session
 from .evaluation import evaluate, prompts
 from .service import Submission, run, samples, serialize
@@ -248,6 +249,7 @@ def delete(rid: int, u=Depends(current), s=Depends(session)):
 
 
 class Decision(BaseModel):
+    note: str | None = Field(None, max_length=400)
     status: Literal["Approved", "Rejected", "Dismissed", "Pending"]
 
 
@@ -257,6 +259,8 @@ def decide(rid: int, fid: int, body: Decision, u=Depends(current), s=Depends(ses
     for f in r.findings:
         if f.id == fid:
             f.status = body.status
+            if body.note is not None:
+                f.data = {**f.data, "note": redact(body.note.strip())}
             s.add(Event(review=rid, actor=u.id, action=f"{fid} {f.status}"))
             s.commit()
             return serialize(r)
