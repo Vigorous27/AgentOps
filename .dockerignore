@@ -1,0 +1,13 @@
+*
+!frontend/
+!backend/
+!scripts/hosted.py
+**/node_modules
+**/.venv
+**/*.db*
+**/.env*
+**/dist
+**/coverage
+**/*.log
+**/__pycache__
+**/test-results
