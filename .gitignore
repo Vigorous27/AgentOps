@@ -16,3 +16,4 @@ test-results/
 reports/
 .vscode/
 .idea/
+coverage.xml
