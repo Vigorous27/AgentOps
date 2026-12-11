@@ -1,4 +1,10 @@
 @import "tailwindcss";
+.origin {
+  max-width: 760px;
+  border-left: 2px solid var(--mint);
+  padding-left: 20px;
+  margin: 20px 0 24px;
+}
 .byline {
   color: #a2afc0;
   font:

@@ -167,6 +167,22 @@ function Landing({ config }: { config: Config }) {
             </section>
           </article>
         </section>
+        <section className="origin">
+          <h2>Why AgentOps?</h2>
+          <p>
+            I’m studying Computing Science at the University of Alberta. I
+            wanted a project where my interests in software engineering, AI and
+            security overlap. The question I kept coming back to was simple. If
+            two tools flag the same line, how do I decide whether the code
+            actually needs to change?
+          </p>
+          <p>
+            The study-room example is my test for that question. A warning
+            points to the input. It takes a person who understands what a
+            reservation means to ask whether booking zero seats should be
+            possible.
+          </p>
+        </section>
         <div className="byline">
           Portfolio project by{" "}
           <a href="https://github.com/Vigorous27">@Vigorous27</a> · Computing
