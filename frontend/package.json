@@ -1,0 +1,12 @@
+{
+  "name": "agentops",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "vitest run --coverage",
+    "lint": "eslint src && prettier --check src",
+    "e2e": "playwright test"
+  }
+}

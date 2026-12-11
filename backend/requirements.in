@@ -1,0 +1,9 @@
+fastapi<1
+uvicorn
+sqlalchemy>=2,<3
+alembic
+psycopg[binary]
+argon2-cffi
+httpx
+bandit
+pydantic>=2,<3
