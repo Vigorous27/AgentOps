@@ -1,11 +1,18 @@
 # Release checklist
-- [x] Empty repository inspected. Python 3.12.5, Node 22.16, npm 11.4, Git 2.53, Docker 29.9, 127 GB free.
-- [ ] Migrate a database and check health
-- [ ] Map GitHub patches with mock transport
-- [ ] Review synthetic Python with bounded static tools and optional structured AI
-- [ ] Persist owner-scoped decisions and test isolation
-- [ ] Build React and verify desktop and mobile workflows
-- [ ] Audit dependencies, test Compose, configure CI
-- [ ] Document measured results and hosting gates
 
-Use one synchronous API worker with bounded scans. Default to fixture-only demo sessions. Keep GitHub read-only until write access can be isolated.
+- [x] Inspect empty Git workspace and available tools. Python 3.12.5, Node 22.16, npm 11.4, Git 2.53, Docker 29.9, about 127 GB disk free.
+- [x] Migrate SQLite and PostgreSQL, verify health and API docs.
+- [x] Validate PR parsing and ingestion using synthetic GitHub responses.
+- [x] Run deterministic checks and Bandit on synthetic Python.
+- [x] Validate optional AI handling and benchmark both mock versions.
+- [x] Exercise user boundaries, notes, review decisions and deletion.
+- [x] Build the UI and run desktop and mobile Chrome workflows.
+- [x] Audit dependencies, inspect scanner findings and verify Compose.
+- [x] Prepare CI and a fixture-only hosted image. Test the image locally.
+- [x] Record screenshots, measurements and limitations.
+- [ ] Confirm a suitable authorized live PR. No real repository was scanned.
+- [ ] Verify optional Semgrep in a supported installation. Only Bandit is bundled.
+- [ ] Live external model checks require provider configuration and approval.
+- [ ] GitHub publication, license selection, remote CI and public hosting await review.
+
+Disabled by design for this release are GitHub comments, private repositories, Anthropic-specific transport and automated deployment. See architecture.md for the design decisions and testing.md for the evidence.
