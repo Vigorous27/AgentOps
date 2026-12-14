@@ -13,6 +13,7 @@
 - [ ] Confirm a suitable authorized live PR. No real repository was scanned.
 - [ ] Verify optional Semgrep in a supported installation. Only Bandit is bundled.
 - [ ] Live external model checks require provider configuration and approval.
-- [ ] GitHub publication, license selection, remote CI and public hosting await review.
+- [x] Adopt the MIT License.
+- [ ] GitHub publication, remote CI and public hosting await review.
 
 Disabled by design for this release are GitHub comments, private repositories, Anthropic-specific transport and automated deployment. See architecture.md for the design decisions and testing.md for the evidence.

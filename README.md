@@ -132,5 +132,4 @@ The next engineering step is to isolate scanners from the API process and evalua
 ## Project details
 
 Portfolio owner · [Vigorous27](https://github.com/Vigorous27)  
-Development · Codex generated the initial implementation, tests and documentation.  
-License · [All rights reserved pending license selection](LICENSE)
+License · [MIT](LICENSE)
