@@ -170,7 +170,7 @@ function Landing({ config }: { config: Config }) {
         <section className="origin">
           <h2>Why AgentOps?</h2>
           <p>
-            I’m studying Computing Science at the University of Alberta. I
+            I’m a Computing Science student at the University of Alberta. I
             wanted a project where my interests in software engineering, AI and
             security overlap. The question I kept coming back to was simple. If
             two tools flag the same line, how do I decide whether the code
