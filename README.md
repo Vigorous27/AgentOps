@@ -131,5 +131,5 @@ The next engineering step is to isolate scanners from the API process and evalua
 
 ## Project details
 
-Portfolio owner · [Vigorous27](https://github.com/Vigorous27)  
+Portfolio owner · Lalith Valluru -- [Vigorous27](https://github.com/Vigorous27)  
 License · [MIT](LICENSE)
